@@ -118,3 +118,17 @@ m=rospy.wait_for_message('/ft/debug/image_nn',Image,timeout=5)
 cv2.imwrite('/tmp/nn.png',b.imgmsg_to_cv2(m,'bgr8'))
 PY
 ```
+
+## 11. 编号准确率（人工抽帧）
+- 数据：`/tmp/num3.bag`（red_4，15s，带 camera_info）
+- 抽帧：46 帧（每 5 帧取 1）
+- 人工核对：46 帧装甲板编号均为 4
+- 检测输出：46 帧均为 4
+- 结果：
+```
+labeled frames: 46
+correct       : 46
+accuracy      : 100.0%
+confusion: 4 -> 4 : 46
+```
+- 说明：单一车辆/单一编号场景，代表性有限；换车/远距/斜角需另测。
