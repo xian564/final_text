@@ -433,16 +433,6 @@ NN armors=1 infer_avg=55.2 ms   （≈18 FPS）
 3. 同一帧对比 Python 参考节点与 C++ 输出；
 4. 只改一处，跑同一段 bag，确认编号/框一致。
 
-#### 训练一个练习模型
-```bash
-# 数据集：practice/（20 帧，伪标签）
-pip install ultralytics
-python3 scripts/train_practice.py
-# 产物 runs/practice/weights/best.pt
-yolo export model=runs/practice/weights/best.pt format=onnx imgsz=[480,640] opset=12 simplify=True
-rosrun final_text detect_node_nn _model_path:=/path/new.onnx
-```
-
 ## 8. 常用命令
 
 ```bash

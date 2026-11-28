@@ -38,7 +38,6 @@
 | Bag 展示四角点/位姿 | ✅ `nn_pose.png`、`rviz_pose.png` |
 | 传统 vs NN 同帧 | ✅ `nn_compare.png` |
 | 平均耗时 | ✅ 64–81 ms |
-| 训练/练习数据 | ✅ `practice/` + `scripts/train_practice.py`（未实际训练：环境无 torch） |
 
 ## 提交
 - 代码/tag：待推（本地 `main` 已含全部改动）
