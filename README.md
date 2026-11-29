@@ -140,3 +140,37 @@ rosrun dynamic_reconfigure dynparam set /vision_node_v3 blue_h_min 120
 - 输出：`/ft/track_rot`（`position` 当前装甲、`position_predict` 预测、`body_center` 车体中心、`valid`）；
   `/ft/debug/marker_rot` 画车体中心（蓝）、当前装甲（绿）、预测装甲（红）。
 - 启动：`roslaunch final_text test_rotation.launch`
+
+## 仓库结构与建议包名的对应关系
+
+作业建议拆成 `ft_detector / ft_tracker / ft_selector / ft_bringup`，
+本仓库用“单包 + 分文件”实现，对应关系如下：
+
+| 建议包 | 本仓库位置 |
+|---|---|
+| `ft_detector`（图像接入+识别+PnP） | `src/detection_node_v3_1.cpp`、`include/final_text/detector_interface.hpp` |
+| `ft_tracker`（跟踪+提前量） | `src/ft_tracker_node.cpp` |
+| `ft_selector`（旋转预测+装甲选择） | `src/ft_rotation_tracker_node.cpp` |
+| `ft_bringup`（launch+YAML+rviz） | `launch/`、`config/`、`cfg/`、`rviz/` |
+| 消息 | `ft_msgs_pkg/` |
+| 附加题 | `bonus/` |
+| 文档/截图/调试记录 | `docs/` |
+
+## 开发过程（提交历史）
+
+- 早期 V1/V2：单文件检测 + 基础 PnP；
+- V3：加 FCS、几何否决、共识平面、锁定、丢帧外推（`bonus/detection_node_v3.cpp`）；
+- V3.1：精简为正稿（核心链路 + 数字模板 + NN 切换）；
+- V3.2：车体几何推断（`bonus/detection_node_v3_2.cpp`）；
+- 拆分实验：Knee + Block（`bonus/detection_node_v3_split.cpp`）；
+- NN：ORT C++、letterbox、21 行解码、NMS、同帧对比；
+- 旋转：圆周模型、yaw_rate、残差门限、连续帧确认；
+- 修复：编号偏移、tracker 墙钟、rqt 参数接线、RViz 截图；
+- 每次尝试记录在 `docs/attempts/`，可用 `git log` 看到迭代过程。
+
+## 提交说明
+
+- 压缩包：`视觉-吴圣权-学号.zip`（不含 build/devel/日志/bag/ORT 大库）；
+- 视频：`docs/demo.mp4`，同时单独附 `视觉-吴圣权-演示视频.mp4`；
+- tag：`vision-final-test-submit`；
+- ORT 库未打包（28MB），需要时见 `docs/HANDOFF.md`。
